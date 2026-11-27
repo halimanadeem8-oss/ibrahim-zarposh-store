@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Home | Ibrahim Zarposh{% endblock %}{% block content %}
+<section class="hero">{% if site_settings and site_settings.homepage_banner %}<img class="banner" src="{{ site_settings.homepage_banner.url }}" alt="Store banner">{% endif %}
+<div class="hero-copy"><h1>{{ site_settings.banner_heading|default:"Style made for you" }}</h1><p>{{ site_settings.banner_text|default:"Discover the latest collection." }}</p><a class="button" href="{% url 'shop' %}">Shop collection</a></div></section>
+<h2 class="section-title">Latest collection</h2><div class="grid">{% for product in products %}<article class="card">
+<a href="{% url 'product_detail' product.id %}">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<div class="placeholder">Product photo</div>{% endif %}</a>
+<h3>{{ product.name }}</h3><p>Rs. {{ product.price }}</p><a class="button" href="{% url 'add_to_cart' product.id %}">Add to bag</a></article>{% empty %}<p>Add products in Django Admin → Products to display them here.</p>{% endfor %}</div>{% endblock %}

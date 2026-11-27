@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Checkout{% endblock %}{% block content %}<h1>Customer & delivery details</h1><p>Please complete this form. The details will be saved with your order for the store owner.</p>
+<form method="post" class="checkout">{% csrf_token %}
+<label>Full name *<input name="customer_name" required></label><label>Phone number *<input name="phone" required></label>
+<label>WhatsApp number<input name="whatsapp"></label><label>Email address<input name="email" type="email"></label>
+<label>Complete delivery address *<textarea name="address" required></textarea></label><label>City *<input name="city" required></label>
+<label>Postal code<input name="postal_code"></label><label>Payment method<select name="payment_method"><option>Cash on Delivery</option><option>Bank Transfer</option><option>Other</option></select></label>
+<label>Additional notes<textarea name="customer_notes"></textarea></label>
+<h3>Order total: Rs. {{ total }}</h3><button class="button" type="submit">Place order</button></form>{% endblock %}

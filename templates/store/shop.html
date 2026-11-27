@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Shop | Ibrahim Zarposh{% endblock %}{% block content %}<h1>Shop</h1>
+<div class="filters"><a href="{% url 'shop' %}">All</a>{% for c in categories %}<a href="?category={{ c.slug }}">{{ c.name }}</a>{% endfor %}</div>
+<div class="grid">{% for product in products %}<article class="card"><a href="{% url 'product_detail' product.id %}">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<div class="placeholder">Product photo</div>{% endif %}</a><h3>{{ product.name }}</h3><p>Rs. {{ product.price }}</p><a class="button" href="{% url 'add_to_cart' product.id %}">Add to bag</a></article>{% empty %}<p>No products available yet.</p>{% endfor %}</div>{% endblock %}
